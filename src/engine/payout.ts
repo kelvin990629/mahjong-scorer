@@ -19,7 +19,7 @@ export function calculateHkPayout(
   fan: number,
   winMethod: 'zimo' | 'discard',
   rules: RuleConfig,
-  options?: { winnerCount?: number; hasBao?: boolean }
+  _options?: { winnerCount?: number; hasBao?: boolean }
 ): PayoutResult {
   const effectiveFan =
     rules.capFan !== null ? Math.min(Math.max(0, fan), rules.capFan) : Math.max(0, fan);

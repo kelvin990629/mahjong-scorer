@@ -10,26 +10,25 @@ import {
 describe('JSON backup and rule preset export/import', () => {
   it('serializes and parses full backup cleanly while stripping any API key fields', () => {
     const preset = getPresetById('tw-hk-30-80')!;
+    const session: import('../engine/types').Session = {
+      id: 's1',
+      title: 'Saturday Mahjong',
+      mode: 'tw',
+      status: 'ended',
+      players: [
+        { id: 'A', name: '阿明', seatIndex: 0 },
+        { id: 'B', name: '阿強', seatIndex: 1 },
+        { id: 'C', name: '阿玲', seatIndex: 2 },
+        { id: 'D', name: '阿傑', seatIndex: 3 },
+      ],
+      initialRules: preset.config,
+      createdAt: 100,
+      updatedAt: 200,
+    };
     const dirtyInput = {
       version: 1 as const,
       exportedAt: 1700000000000,
-      sessions: [
-        {
-          id: 's1',
-          title: 'Saturday Mahjong',
-          mode: 'tw' as const,
-          status: 'ended' as const,
-          players: [
-            { id: 'A', name: '阿明', seatIndex: 0 as const },
-            { id: 'B', name: '阿強', seatIndex: 1 as const },
-            { id: 'C', name: '阿玲', seatIndex: 2 as const },
-            { id: 'D', name: '阿傑', seatIndex: 3 as const },
-          ],
-          initialRules: preset.config,
-          createdAt: 100,
-          updatedAt: 200,
-        },
-      ],
+      sessions: [session],
       roundEvents: [],
       rulePresets: [preset],
       playerProfiles: [{ id: 'p1', name: '阿明', createdAt: 100, updatedAt: 100 }],
