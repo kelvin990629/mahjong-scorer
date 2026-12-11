@@ -23,6 +23,9 @@ export function createTrysteroTransport(
         {
           appId: APP_ID,
           maxUsers: 8,
+          relayConfig: {
+            warnOnRelayFailure: false,
+          },
         },
         roomCode
       );
