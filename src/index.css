@@ -67,3 +67,29 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+.safe-header {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+  padding-bottom: 0.625rem;
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+}
+
+.safe-main {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.safe-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.safe-modal-backdrop {
+  padding-top: max(1rem, env(safe-area-inset-top, 0px));
+}
+
+.safe-modal-sheet {
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 1.5rem);
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+}

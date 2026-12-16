@@ -131,8 +131,8 @@ export const NewSessionModal: React.FC<NewSessionModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-5 space-y-4">
+    <div className="fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center px-0 sm:px-4 pb-0 sm:pb-4 safe-modal-backdrop">
+      <div className="w-full max-w-md overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[var(--bg-card)] border border-[var(--border-subtle)] px-5 pt-5 safe-modal-sheet space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-base font-black text-[var(--accent-gold)]">
             {lang === 'en' ? 'Start New Mahjong Table' : '開新麻雀牌局'}

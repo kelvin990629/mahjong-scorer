@@ -257,7 +257,11 @@ export const HandEditorBar: React.FC<HandEditorBarProps> = ({
       {/* Photo zoom lightbox */}
       {zoomPhoto && photoPreviewUrl && (
         <div
-          className="fixed inset-0 z-50 bg-black/85 flex flex-col items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/85 flex flex-col items-center justify-center px-4"
+          style={{
+            paddingTop: 'max(1rem, env(safe-area-inset-top, 0px))',
+            paddingBottom: 'max(1rem, env(safe-area-inset-bottom, 0px))',
+          }}
           onClick={() => setZoomPhoto(false)}
         >
           <img

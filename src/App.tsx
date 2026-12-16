@@ -292,9 +292,9 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen felt-surface flex flex-col max-w-2xl mx-auto relative">
+    <div className="min-h-dvh felt-surface flex flex-col max-w-2xl mx-auto relative">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 backdrop-blur-md bg-[var(--bg-felt)]/90 border-b border-[var(--border-muted)] px-3 py-2.5 flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-30 backdrop-blur-md bg-[var(--bg-felt)]/95 border-b border-[var(--border-muted)] safe-header flex items-center justify-between gap-2">
         <div className="flex items-center gap-1 bg-[var(--bg-card)] p-0.5 rounded-xl border border-[var(--border-muted)] shrink-0">
           <button
             type="button"
@@ -346,7 +346,7 @@ export default function App() {
       )}
 
       {/* Main Content */}
-      <main className="flex-1 px-3 pt-3 pb-24">
+      <main className="flex-1 px-3 pt-3 safe-main">
         {activeTab === 'calculator' && (
           <CalculatorTab
             activeRules={activeCalculatorRules}
@@ -420,7 +420,7 @@ export default function App() {
       </main>
 
       {/* Bottom 4-Tab Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 max-w-2xl mx-auto backdrop-blur-lg bg-[var(--bg-felt-deep)]/95 border-t border-[var(--border-muted)] pb-[env(safe-area-inset-bottom)]">
+      <nav className="fixed bottom-0 left-0 right-0 z-40 max-w-2xl mx-auto backdrop-blur-lg bg-[var(--bg-felt-deep)]/95 border-t border-[var(--border-muted)] safe-bottom-nav">
         <div className="grid grid-cols-4 h-16">
           {[
             {
